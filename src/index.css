@@ -1,0 +1,861 @@
+/* ===========================
+   デザインシステム - エビングハウス復習カレンダー
+   =========================== */
+
+/* カラーパレット */
+:root {
+  /* プライマリーカラー - 深い青紫 */
+  --color-primary: hsl(250, 70%, 55%);
+  --color-primary-light: hsl(250, 70%, 65%);
+  --color-primary-dark: hsl(250, 70%, 45%);
+
+  /* セカンダリーカラー - 鮮やかな紫 */
+  --color-secondary: hsl(280, 65%, 60%);
+  --color-secondary-light: hsl(280, 65%, 70%);
+
+  /* アクセントカラー - 学習日・復習日用 */
+  --color-study-day: hsl(200, 90%, 55%);
+  --color-review-1: hsl(160, 70%, 50%);
+  --color-review-2: hsl(120, 65%, 50%);
+  --color-review-3: hsl(45, 90%, 55%);
+  --color-review-4: hsl(30, 85%, 55%);
+  --color-review-5: hsl(350, 75%, 60%);
+
+  /* ニュートラルカラー */
+  --color-bg: hsl(240, 20%, 98%);
+  --color-bg-secondary: hsl(240, 15%, 95%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-border: hsl(240, 10%, 88%);
+  --color-border-light: hsl(240, 8%, 92%);
+
+  /* テキストカラー */
+  --color-text-primary: hsl(240, 15%, 15%);
+  --color-text-secondary: hsl(240, 8%, 45%);
+  --color-text-tertiary: hsl(240, 5%, 65%);
+
+  /* 今日の日付ハイライト */
+  --color-today: hsl(200, 90%, 55%);
+  --color-today-bg: hsla(200, 90%, 55%, 0.1);
+
+  /* シャドウ */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* スペーシング */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* ボーダーラディウス */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* トランジション */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 200ms ease-in-out;
+  --transition-slow: 300ms ease-in-out;
+}
+
+/* ===========================
+   リセット & ベーススタイル
+   =========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ===========================
+   タイポグラフィ
+   =========================== */
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ===========================
+   レイアウト
+   =========================== */
+
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-md) var(--spacing-lg);
+  min-height: 100vh;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.calendar-section {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===========================
+   カード & パネル
+   =========================== */
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ===========================
+   フォーム
+   =========================== */
+
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+  display: block;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.95rem;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  transition: all var(--transition-base);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px hsla(250, 70%, 55%, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ===========================
+   ボタン
+   =========================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  border: 2px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+}
+
+.btn-small {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.875rem;
+}
+
+.btn-danger {
+  background: var(--color-review-5);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: hsl(350, 75%, 50%);
+}
+
+/* ===========================
+   カレンダー
+   =========================== */
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--color-border-light);
+}
+
+.calendar-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.calendar-nav {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.calendar-nav-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-secondary);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--color-text-primary);
+  transition: all var(--transition-base);
+}
+
+.calendar-nav-btn:hover {
+  background: var(--color-primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.calendar-weekday {
+  text-align: center;
+  padding: var(--spacing-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--spacing-xs);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: visible;
+  min-height: 70px;
+}
+
+.calendar-day:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-primary);
+  transform: scale(1.02);
+  z-index: 5;
+}
+
+.calendar-day.other-month {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.calendar-day.today {
+  background: var(--color-today-bg);
+  border: 2px solid var(--color-today);
+  font-weight: 600;
+}
+
+.calendar-day-number {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+  flex-shrink: 0;
+}
+
+.calendar-day-markers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.calendar-marker {
+  min-height: 24px;
+  border-radius: 4px;
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 0.65rem;
+  line-height: 1.2;
+  color: white;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  animation: slideIn 0.3s ease-out;
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-marker:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  white-space: normal;
+  min-height: auto;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.marker-study {
+  background: var(--color-study-day);
+}
+
+.marker-review-1 {
+  background: var(--color-review-1);
+}
+
+.marker-review-2 {
+  background: var(--color-review-2);
+}
+
+.marker-review-3 {
+  background: var(--color-review-3);
+}
+
+.marker-review-4 {
+  background: var(--color-review-4);
+}
+
+.marker-review-5 {
+  background: var(--color-review-5);
+}
+
+/* ===========================
+   今日のタスク
+   =========================== */
+
+.today-tasks {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-xl);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.today-tasks-title {
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.today-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.today-task-item {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  border-left: 4px solid;
+  opacity: 1;
+  transform: scale(1);
+  max-height: 100px;
+  overflow: hidden;
+}
+
+.today-task-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-md);
+}
+
+.today-task-item.fading-out {
+  animation: fadeOutTask 0.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes fadeOutTask {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+    max-height: 100px;
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.95) translateX(20px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateX(40px);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+}
+
+.today-task-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+.today-task-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+  cursor: pointer;
+}
+
+.today-task-item.task-study {
+  border-left-color: var(--color-study-day);
+}
+
+.today-task-item.task-review-1 {
+  border-left-color: var(--color-review-1);
+}
+
+.today-task-item.task-review-2 {
+  border-left-color: var(--color-review-2);
+}
+
+.today-task-item.task-review-3 {
+  border-left-color: var(--color-review-3);
+}
+
+.today-task-item.task-review-4 {
+  border-left-color: var(--color-review-4);
+}
+
+.today-task-item.task-review-5 {
+  border-left-color: var(--color-review-5);
+}
+
+.today-task-badge {
+  background: var(--color-primary);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.today-task-content {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.today-tasks-empty {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  border: 2px dashed var(--color-border);
+}
+
+.today-tasks-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.today-tasks-empty p {
+  color: var(--color-text-tertiary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ===========================
+   学習リスト
+   =========================== */
+
+.study-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.study-item {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  border-left: 4px solid var(--color-study-day);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.study-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateX(4px);
+}
+
+.study-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: var(--spacing-sm);
+}
+
+.study-item-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-size: 1.05rem;
+}
+
+.study-item-date {
+  font-size: 0.875rem;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.study-item-content {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.study-item-reviews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+}
+
+.review-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: white;
+}
+
+.review-badge-1 {
+  background: var(--color-review-1);
+}
+
+.review-badge-2 {
+  background: var(--color-review-2);
+}
+
+.review-badge-3 {
+  background: var(--color-review-3);
+}
+
+.review-badge-4 {
+  background: var(--color-review-4);
+}
+
+.review-badge-5 {
+  background: var(--color-review-5);
+}
+
+/* ===========================
+   凡例
+   =========================== */
+
+.legend {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.legend-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.95rem;
+}
+
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.legend-color {
+  width: 24px;
+  height: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.legend-label {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+/* ===========================
+   レスポンシブデザイン
+   =========================== */
+
+@media (max-width: 1024px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: var(--spacing-md);
+  }
+
+  .app-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .app-header p {
+    font-size: 1rem;
+  }
+
+  .today-tasks {
+    padding: var(--spacing-md);
+  }
+
+  .today-tasks-title {
+    font-size: 1.1rem;
+  }
+
+  .today-task-item {
+    gap: var(--spacing-sm);
+  }
+
+  .today-task-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .calendar-section {
+    padding: var(--spacing-md);
+  }
+
+  .calendar-day {
+    padding: var(--spacing-xs);
+    min-height: 70px;
+  }
+
+  .calendar-day-number {
+    font-size: 0.85rem;
+  }
+
+  .calendar-marker {
+    min-height: 20px;
+    font-size: 0.6rem;
+    padding: 3px 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: var(--spacing-md);
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .calendar-weekday {
+    font-size: 0.75rem;
+    padding: var(--spacing-xs);
+  }
+
+  .calendar-day-number {
+    font-size: 0.75rem;
+  }
+}
+
+/* ===========================
+   ユーティリティクラス
+   =========================== */
+
+.text-center {
+  text-align: center;
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+
+.mt-sm {
+  margin-top: var(--spacing-sm);
+}
+
+.mt-md {
+  margin-top: var(--spacing-md);
+}
+
+.mt-lg {
+  margin-top: var(--spacing-lg);
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-sm {
+  margin-bottom: var(--spacing-sm);
+}
+
+.mb-md {
+  margin-bottom: var(--spacing-md);
+}
+
+.mb-lg {
+  margin-bottom: var(--spacing-lg);
+}
