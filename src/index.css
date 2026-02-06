@@ -582,6 +582,30 @@ p {
   flex-shrink: 0;
 }
 
+.today-task-item.task-study .today-task-badge {
+  background: var(--color-study-day);
+}
+
+.today-task-item.task-review-1 .today-task-badge {
+  background: var(--color-review-1);
+}
+
+.today-task-item.task-review-2 .today-task-badge {
+  background: var(--color-review-2);
+}
+
+.today-task-item.task-review-3 .today-task-badge {
+  background: var(--color-review-3);
+}
+
+.today-task-item.task-review-4 .today-task-badge {
+  background: var(--color-review-4);
+}
+
+.today-task-item.task-review-5 .today-task-badge {
+  background: var(--color-review-5);
+}
+
 .today-task-content {
   font-size: 1rem;
   font-weight: 500;

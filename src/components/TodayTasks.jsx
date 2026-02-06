@@ -62,7 +62,7 @@ const TodayTasks = ({ studies }) => {
                     id: taskId,
                     content: study.content,
                     type: 'study',
-                    label: '学習日'
+                    label: '初回学習'
                 });
             }
         }
@@ -73,7 +73,7 @@ const TodayTasks = ({ studies }) => {
                     id: taskId,
                     content: study.content,
                     type: 'review-1',
-                    label: '1回目の復習'
+                    label: '2回目の学習'
                 });
             }
         }
@@ -84,7 +84,7 @@ const TodayTasks = ({ studies }) => {
                     id: taskId,
                     content: study.content,
                     type: 'review-2',
-                    label: '2回目の復習'
+                    label: '3回目の学習'
                 });
             }
         }
@@ -95,7 +95,7 @@ const TodayTasks = ({ studies }) => {
                     id: taskId,
                     content: study.content,
                     type: 'review-3',
-                    label: '3回目の復習'
+                    label: '4回目の学習'
                 });
             }
         }
@@ -106,7 +106,7 @@ const TodayTasks = ({ studies }) => {
                     id: taskId,
                     content: study.content,
                     type: 'review-4',
-                    label: '4回目の復習'
+                    label: '5回目の学習'
                 });
             }
         }
@@ -117,7 +117,7 @@ const TodayTasks = ({ studies }) => {
                     id: taskId,
                     content: study.content,
                     type: 'review-5',
-                    label: '5回目の復習'
+                    label: '6回目の学習'
                 });
             }
         }
